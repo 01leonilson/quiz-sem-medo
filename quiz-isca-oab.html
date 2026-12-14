@@ -244,10 +244,6 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 <button id="btn-flutuante" onclick="irParaOferta()">📝 Seu simulado está pronto — liberar acesso</button>
 
 <script>
-const VARIANTES_CTA=['🚀 Quero sair na frente da concorrência','📝 Garantir meu simulado completo','🏆 Treinar como quem já passou','⚡ Ver o simulado completo agora'];
-const varIdx=Math.floor(Math.random()*VARIANTES_CTA.length);
-document.getElementById('btn-flutuante').textContent=VARIANTES_CTA[varIdx];
-dl('cta_flutuante_variante',{variante:varIdx,texto:VARIANTES_CTA[varIdx]});
-function irParaOferta(){dl('cta_flutuante',{score:acertos,variante:varIdx});fbq('trackCustom','FloatingCTA',{score:acertos});document.getElementById('oferta').scrollIntoView({behavior:'smooth',block:'start'});}
+function irParaOferta(){dl('cta_flutuante',{score:acertos});fbq('trackCustom','FloatingCTA',{score:acertos});document.getElementById('oferta').scrollIntoView({behavior:'smooth',block:'start'});}
 </script>
 </body></html>

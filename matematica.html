@@ -246,4 +246,39 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 <script>
 function irParaOferta(){dl('cta_flutuante',{score:acertos});fbq('trackCustom','FloatingCTA',{score:acertos});document.getElementById('oferta').scrollIntoView({behavior:'smooth',block:'start'});}
 </script>
+<script>
+/* Registro silencioso de robôs (Sem Medo / Plano Monetiza) — apenas observa e registra; não altera conteúdo nem comportamento da página. */
+(function(){
+  try{
+    var ua = (navigator.userAgent||'').toLowerCase();
+    var sinais = [];
+    if(/facebookexternalhit|facebookcatalog|meta-externalagent/.test(ua)) sinais.push('meta_previa_link');
+    if(/bot|crawler|spider|headless|phantom|puppeteer|playwright|selenium/.test(ua)) sinais.push('ua_robo');
+    if(navigator.webdriver) sinais.push('webdriver');
+    if(!('ontouchstart' in window) && navigator.maxTouchPoints===0 && /mobile|android|iphone/.test(ua)) sinais.push('mobile_sem_toque');
+    var interagiu = false;
+    ['mousemove','touchstart','scroll','keydown','click'].forEach(function(ev){
+      window.addEventListener(ev, function(){ interagiu = true; }, {once:true, passive:true});
+    });
+    function registrar(motivo){
+      var dados = {
+        event: 'bot_detectado',
+        bot_motivo: motivo,
+        bot_sinais: sinais.join(',') || 'nenhum',
+        bot_ua: (navigator.userAgent||'').slice(0,180),
+        bot_interagiu: interagiu ? 'sim' : 'nao',
+        bot_pagina: location.pathname,
+        bot_horario: new Date().toISOString()
+      };
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(dados);
+      if(window.clarity) clarity('set', 'bot_detectado', motivo + '|' + dados.bot_sinais);
+    }
+    if(sinais.length) registrar('sinais_imediatos');
+    setTimeout(function(){
+      if(!interagiu && document.visibilityState==='visible') registrar('sem_interacao_20s');
+    }, 20000);
+  }catch(e){}
+})();
+</script>
 </body></html>

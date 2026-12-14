@@ -55,6 +55,19 @@ background:conic-gradient(#2E9E6B 0 60deg,#16324F 60deg 120deg,#C9A227 120deg 18
 .sharebtns a,.sharebtns button{flex:1;min-width:100px;border:0;border-radius:10px;padding:12px 8px;font-size:14.5px;font-weight:700;cursor:pointer;text-decoration:none;text-align:center;color:#fff}
 .wa{background:#25D366}.fb{background:#1877F2}.cp{background:#5b7186}
 .hidden{display:none}
+
+.alt{animation:onda 2.2s ease-in-out infinite}
+.alt:nth-child(1){animation-delay:0s}.alt:nth-child(2){animation-delay:.25s}.alt:nth-child(3){animation-delay:.5s}.alt:nth-child(4){animation-delay:.75s}
+@keyframes onda{0%,100%{transform:scale(1);border-color:#ddd6fe}50%{transform:scale(1.02);border-color:#7c3aed;box-shadow:0 4px 14px rgba(124,58,237,.18)}}
+.alt.sel{animation:none}
+#loadbar{height:14px;background:#ede9fe;border-radius:99px;overflow:hidden;margin:18px 0}
+#loadfill{height:100%;width:0;background:linear-gradient(90deg,#7c3aed,#16a34a);transition:width .15s}
+#popup{position:fixed;inset:0;background:rgba(20,10,40,.72);display:none;align-items:center;justify-content:center;z-index:99;padding:16px}
+#popup .box{background:#fff;border-radius:18px;padding:22px;max-width:420px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#popup h3{margin:4px 0 8px;font-size:22px;color:#5b21b6}
+#popup .fechar{position:absolute;top:10px;right:16px;background:none;border:none;font-size:22px;color:#999;cursor:pointer}
+.bullets{text-align:left;margin:12px auto;max-width:340px;font-size:15px;line-height:1.5}
+.bullets li{margin:6px 0}
 </style>
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2344052833040611');fbq('track','PageView');</script>
 
@@ -94,6 +107,7 @@ setInterval(()=>{dl('tempo_na_pagina',{tempo_segundos:Math.round((Date.now()-T0)
 <div id="alts"></div>
 <button class="btn" id="btn-proxima" onclick="proxima()" disabled>Próxima questão →</button>
 </div>
+<div id="carregando" class="hidden" style="text-align:center"><h2>Calculando sua avaliação...</h2><div id="loadbar"><div id="loadfill"></div></div><p id="loadpct" style="font-weight:700;color:#5b21b6">0%</p><p style="color:#666">Conferindo suas respostas...</p></div>
 <div id="tela-fim" class="hidden">
 <div class="resumo">
 <span class="badge">SEU RESULTADO</span>
@@ -101,7 +115,7 @@ setInterval(()=>{dl('tempo_na_pagina',{tempo_segundos:Math.round((Date.now()-T0)
 <p class="sub" id="score-msg"></p>
 </div>
 <div id="revisao"></div>
-<div class="oferta">
+<div class="oferta"><ul class="bullets"><li>✅ 2 simulados completos de 80 questões, formato da prova</li><li>✅ Gabarito comentado questão por questão</li><li>✅ Revisão dos artigos mais cobrados pela FGV</li><li>✅ Cronograma de reta final</li><li>✅ 7 dias de garantia</li></ul>
 <h2>Quer 2 simulados completos comentados assim?</h2>
 <ul><li>2 simulados completos de 80 questões comentadas (160 no total)</li><li>Revisão dos artigos mais cobrados</li><li>Cronograma de reta final de 30 dias</li><li>Entrega imediata em PDF</li></ul>
 <div class="ancora">Preço de lançamento: de <s>R$ 129,90</s> por</div>
@@ -124,7 +138,7 @@ setInterval(()=>{dl('tempo_na_pagina',{tempo_segundos:Math.round((Date.now()-T0)
 </div>
 </div>
 <div class="share">
-<p>💛 <b>Conhece alguém que também está estudando?</b><br>Compartilhe este desafio com esse amigo ou amiga: pode ser o empurrão que faltava nos estudos dele.</p>
+<p>💛 <b>Conhece alguém que também está estudando?</b><br>Desafie um amigo ou amiga: manda seu resultado e vê se ele acerta mais que você!</p>
 <div class="sharebtns">
 <a class="wa" id="share-wa" target="_blank" onclick="registrarShare('whatsapp')">WhatsApp</a>
 <a class="fb" id="share-fb" target="_blank" onclick="registrarShare('facebook')">Facebook</a>
@@ -155,10 +169,16 @@ function mostrar(){
   q.a.forEach((a,j)=>{const b=document.createElement('button');b.className='alt'+(resp[i]===j?' sel':'');b.textContent='ABCD'[j]+') '+a;b.onclick=()=>{resp[i]=j;dl('answer_select',{questao:i+1,resposta:'ABCD'[j]});mostrar();};box.appendChild(b);});
   const bp=document.getElementById('btn-proxima');
   bp.disabled=resp[i]<0;
-  bp.textContent=i===QS.length-1?'✅ Corrigir e ver meu resultado':'Próxima questão →';
+  bp.textContent=i===QS.length-1?'✅ Ver minha avaliação':'Próxima questão →';
 }
 function proxima(){if(i<QS.length-1){i++;mostrar();}else{corrigir();}}
 function corrigir(){
+  document.getElementById('tela-quiz').classList.add('hidden');
+  const ld=document.getElementById('carregando');ld.classList.remove('hidden');
+  let p=0;const iv=setInterval(()=>{p+=Math.random()*22;if(p>=100){p=100;clearInterval(iv);ld.classList.add('hidden');mostrarResultado();}document.getElementById('loadfill').style.width=p+'%';document.getElementById('loadpct').textContent=Math.round(p)+'%';},160);
+  dl('avaliacao_click');
+}
+function mostrarResultado(){
   document.getElementById('tela-quiz').classList.add('hidden');
   document.getElementById('tela-fim').classList.remove('hidden');
   acertos=0;const rev=document.getElementById('revisao');rev.innerHTML='';
@@ -171,9 +191,9 @@ function corrigir(){
     rev.appendChild(d);
   });
   document.getElementById('score').textContent=acertos+' de '+QS.length;
-  document.getElementById('score-msg').textContent=acertos>=8?'Excelente! Você está acima da média. Com treino comentado, a aprovação fica perto.':acertos>=5?'Bom começo! Os comentários abaixo mostram exatamente onde você perde pontos.':'Não desanima: é treinando com comentário que a nota sobe. Veja onde você errou:';
+  document.getElementById('score-msg').textContent=acertos>=8?'🏆 Excelente! Você está acima da média. Com esse ritmo, o que falta é lapidar os pontos finos que a banca mais cobra — veja abaixo onde você ainda pode ganhar pontos.':acertos>=5?'👍 Bom começo! Você já domina boa parte, mas ainda escorrega em pontos que a banca adora cobrar. Os comentários abaixo mostram exatamente onde você perde pontos.':'💪 Atenção: esses temas caem em praticamente toda prova e são onde a maioria perde pontos. A boa notícia: são os mais treináveis. Com questões comentadas, esse resultado vira rápido — veja onde você errou:';
   document.getElementById('btn-checkout').href=checkoutComOrigem();
-  const txt=encodeURIComponent('Fiz o desafio gratuito do OAB Sem Medo — Pegadinhas de Ética e acertei '+acertos+' de 10! Testa seu nível também: ');
+  const txt=encodeURIComponent('Fiz o desafio e acertei '+acertos+' de 10! 😎 Faz aí também e tenta me ganhar: ');
   document.getElementById('share-wa').href='https://wa.me/?text='+txt+encodeURIComponent(URLSHARE);
   document.getElementById('share-fb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(URLSHARE);
   completou=true;fbq('trackCustom','QuizComplete',{score:acertos,origem:origem});dl('quiz_complete',{score:acertos,tempo_segundos:Math.round((Date.now()-T0)/1000)});
@@ -208,5 +228,22 @@ function iniciarTimer(){
   };
   tick();
 }
+</script>
+
+<div id="popup"><div class="box" style="position:relative"><button class="fechar" onclick="fecharPopup()">✕</button>
+<h3>Espera! Antes de ir...</h3>
+<p>Gire a roleta e garanta um desconto exclusivo pra levar o material completo agora:</p>
+<div class="roleta" id="roletaPopup" style="margin:14px auto"></div>
+<button class="cta" id="btnGirarPopup" onclick="girarPopup()">Girar a roleta</button>
+<div id="cupomPopup" style="display:none;margin-top:12px"><p>Você ganhou <b>R$15 de desconto</b>!</p><p class="codigo" style="font-size:22px;font-weight:800;color:#16a34a">QUIZ5O</p><p id="timerPopup" style="color:#dc2626;font-weight:700"></p></div>
+</div></div>
+<script>
+let popupMostrado=false, popupCupom=false;
+function mostrarPopup(){if(popupMostrado||!completou)return;popupMostrado=true;document.getElementById('popup').style.display='flex';dl('exit_popup');fbq('trackCustom','ExitPopup',{score:acertos});}
+function fecharPopup(){document.getElementById('popup').style.display='none';}
+function girarPopup(){const r=document.getElementById('roletaPopup');r.style.transition='transform 3s cubic-bezier(.1,.8,.2,1)';r.style.transform='rotate('+(1440+Math.random()*360)+'deg)';fbq('trackCustom','RouletteSpin',{score:acertos});dl('roulette_spin',{score:acertos});setTimeout(()=>{document.getElementById('cupomPopup').style.display='block';document.getElementById('btnGirarPopup').style.display='none';fbq('trackCustom','CouponReveal',{cupom:'QUIZ5O'});dl('coupon_reveal',{cupom:'QUIZ5O'});let fim=Date.now()+15*60*1000;const iv=setInterval(()=>{const f=fim-Date.now();if(f<=0){clearInterval(iv);document.getElementById('timerPopup').textContent='Oferta encerrada';return;}const m=Math.floor(f/60000),s=Math.floor(f%60000/1000);document.getElementById('timerPopup').textContent='Expira em '+m+':'+String(s).padStart(2,'0');},500);},3200);}
+history.pushState(null,'',location.href);
+window.addEventListener('popstate',()=>{mostrarPopup();history.pushState(null,'',location.href);});
+document.addEventListener('mouseleave',e=>{if(e.clientY<=0)mostrarPopup();});
 </script>
 </body></html>

@@ -69,7 +69,7 @@ background:conic-gradient(#2E9E6B 0 60deg,#16324F 60deg 120deg,#C9A227 120deg 18
 .bullets{text-align:left;margin:12px auto;max-width:340px;font-size:15px;line-height:1.5}
 .bullets li{margin:6px 0}
 
-#btn-flutuante{position:fixed;left:50%;transform:translateX(-50%);bottom:78px;z-index:98;background:#16a34a;color:#fff;font-weight:800;font-size:17px;padding:16px 30px;border:none;border-radius:99px;box-shadow:0 8px 24px rgba(22,163,74,.45);cursor:pointer;display:none;animation:pulso 1.6s ease-in-out infinite;white-space:nowrap}
+#btn-flutuante{position:fixed;left:50%;transform:translateX(-50%);bottom:78px;z-index:98;background:#16a34a;color:#fff;font-weight:800;font-size:17px;padding:16px 30px;border:none;border-radius:99px;box-shadow:0 8px 24px rgba(22,163,74,.45);cursor:pointer;display:none;animation:pulso 1.6s ease-in-out infinite;max-width:92vw;text-align:center;line-height:1.25}
 @keyframes pulso{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.06)}}
 </style>
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2344052833040611');fbq('track','PageView');</script>
@@ -123,7 +123,7 @@ setInterval(()=>{dl('tempo_na_pagina',{tempo_segundos:Math.round((Date.now()-T0)
 <div class="ancora">Preço de lançamento: de <s>R$ 129,90</s> por</div>
 <div class="preco">R$ 49,90<span class="off">-62%</span></div>
 <p class="small">Pix ou cartão · entrega imediata · garantia de 7 dias</p>
-<a class="btn cta" id="btn-checkout" style="display:block;text-align:center;margin:14px auto;max-width:100%" href="https://pay.cakto.com.br/42zqnis_1464194?utm_source=quiz-isca&utm_medium=web&utm_campaign=oab-sem-medo" target="_blank" onclick="fbq('track','InitiateCheckout');dl('cta_click',{score:acertos});">Quero meus simulados completos →</a>
+<a class="btn cta" id="btn-checkout" style="display:block;text-align:center;margin:14px auto;width:100%;box-sizing:border-box;padding:16px 12px;font-size:17px" href="https://pay.cakto.com.br/42zqnis_1464194?utm_source=quiz-isca&utm_medium=web&utm_campaign=oab-sem-medo" target="_blank" onclick="fbq('track','InitiateCheckout');dl('cta_click',{score:acertos});">Quero meus simulados completos →</a>
 </div>
 
 <div class="share">
@@ -244,6 +244,10 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 <button id="btn-flutuante" onclick="irParaOferta()">📝 Seu simulado está pronto — liberar acesso</button>
 
 <script>
-function irParaOferta(){dl('cta_flutuante',{score:acertos});fbq('trackCustom','FloatingCTA',{score:acertos});document.getElementById('oferta').scrollIntoView({behavior:'smooth',block:'start'});}
+const VARIANTES_CTA=['🚀 Quero sair na frente da concorrência','📝 Garantir meu simulado completo','🏆 Treinar como quem já passou','⚡ Ver o simulado completo agora'];
+const varIdx=Math.floor(Math.random()*VARIANTES_CTA.length);
+document.getElementById('btn-flutuante').textContent=VARIANTES_CTA[varIdx];
+dl('cta_flutuante_variante',{variante:varIdx,texto:VARIANTES_CTA[varIdx]});
+function irParaOferta(){dl('cta_flutuante',{score:acertos,variante:varIdx});fbq('trackCustom','FloatingCTA',{score:acertos});document.getElementById('oferta').scrollIntoView({behavior:'smooth',block:'start'});}
 </script>
 </body></html>

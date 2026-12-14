@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Português Sem Medo — Desafio gratuito</title>
+<meta name="description" content="10 questões de Português no estilo das bancas para você testar seu nível agora.">
+<meta property="og:title" content="Português Sem Medo — Desafio gratuito">
+<meta property="og:description" content="10 questões de Português no estilo das bancas para você testar seu nível agora.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://quiz-sem-medo.vercel.app/capa-portugues.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+body{background:#f3f6fa;color:#16324F;padding:16px}
+.card{max-width:560px;margin:0 auto;background:#fff;border-radius:16px;padding:22px;box-shadow:0 4px 24px rgba(22,50,79,.12)}
+.badge{display:inline-block;background:#1F4E79;color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+h1{font-size:23px;line-height:1.25;margin-bottom:8px}
+p.sub{color:#4b6176;font-size:15px;line-height:1.5;margin-bottom:78px}
+.bar{height:10px;background:#e5edf4;border-radius:99px;overflow:hidden;margin:14px 0}
+.bar>div{height:100%;background:linear-gradient(90deg,#1F4E79,#2E9E6B);width:0%;transition:width .35s}
+.qnum{font-size:13px;font-weight:700;color:#1F4E79;text-transform:uppercase;letter-spacing:.5px}
+.qtext{font-size:17px;line-height:1.5;margin:8px 0 14px}
+.alt{display:block;width:100%;text-align:left;background:#f7fafc;border:2px solid #dbe6ef;border-radius:12px;padding:13px 14px;margin:8px 0;font-size:15.5px;cursor:pointer;color:#16324F}
+.alt.sel{border-color:#1F4E79;background:#eef7f1;font-weight:600}
+.alt.certa{border-color:#2E9E6B;background:#e6f6ec;font-weight:700}
+.alt.errada{border-color:#d9534f;background:#fdecea}
+@keyframes pulso{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(46,158,107,.45)}50%{transform:scale(1.03);box-shadow:0 0 0 10px rgba(46,158,107,0)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(46,158,107,0)}}
+@keyframes pulsoAzul{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(31,78,121,.4)}50%{transform:scale(1.02);box-shadow:0 0 0 8px rgba(31,78,121,0)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(31,78,121,0)}}
+.btn{display:block;width:100%;background:#1F4E79;color:#fff;border:0;border-radius:12px;padding:15px;font-size:16.5px;font-weight:700;cursor:pointer;margin-top:16px;text-align:center;text-decoration:none;animation:pulsoAzul 1.8s infinite}
+.btn:disabled{opacity:.45;animation:none}
+.btn.cta{background:#2E9E6B;font-size:18px;padding:17px;animation:pulso 1.4s infinite}
+.coment{background:#eff6f1;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.5;margin:8px 0 16px;color:#1E4634}
+.resumo{text-align:center}
+.score{font-size:44px;font-weight:800;color:#1F4E79}
+.oferta{background:#16324F;color:#fff;border-radius:14px;padding:18px;margin-top:18px}
+.oferta h2{font-size:19px;margin-bottom:8px}
+.oferta ul{margin:8px 0 4px 18px;font-size:14.5px;line-height:1.6}
+.ancora{color:#9db4c6;font-size:15px;margin-top:10px}
+.ancora s{color:#ff9d9d}
+.preco{font-size:30px;font-weight:800;color:#7ee2ae;margin:2px 0}
+.off{display:inline-block;background:#2E9E6B;color:#fff;font-weight:800;font-size:13px;padding:3px 9px;border-radius:8px;margin-left:8px;vertical-align:middle}
+.small{font-size:12.5px;color:#9db4c6}
+.roleta{text-align:center;margin-top:20px;border:2px dashed #C9A227;border-radius:14px;padding:18px;background:#fffdf4}
+.roleta h2{font-size:18px;color:#16324F;margin-bottom:6px}
+.roleta p{font-size:14px;color:#4b6176;line-height:1.5}
+.wheelwrap{position:relative;width:230px;height:230px;margin:14px auto}
+.wheel{width:230px;height:230px;border-radius:50%;border:8px solid #16324F;transition:transform 4.2s cubic-bezier(.12,.8,.16,1);
+background:conic-gradient(#2E9E6B 0 60deg,#16324F 60deg 120deg,#C9A227 120deg 180deg,#2E9E6B 180deg 240deg,#16324F 240deg 300deg,#C9A227 300deg 360deg)}
+.pointer{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:20px solid #d9534f;z-index:2}
+.hub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:#fff;border:4px solid #16324F;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#16324F;text-align:center}
+.cupom{background:#16324F;color:#fff;border-radius:12px;padding:14px;margin-top:12px}
+.cupom .codigo{font-size:24px;font-weight:800;letter-spacing:2px;color:#7ee2ae}
+.timer{font-weight:800;color:#d9534f}
+.share{margin-top:20px;text-align:center}
+.share p{font-size:15px;line-height:1.5;margin-bottom:12px}
+.sharebtns{display:flex;gap:8px;flex-wrap:wrap}
+.sharebtns a,.sharebtns button{flex:1;min-width:100px;border:0;border-radius:10px;padding:12px 8px;font-size:14.5px;font-weight:700;cursor:pointer;text-decoration:none;text-align:center;color:#fff}
+.wa{background:#25D366}.fb{background:#1877F2}.cp{background:#5b7186}
+.hidden{display:none}
+
+.alt{animation:onda 2.2s ease-in-out infinite}
+.alt:nth-child(1){animation-delay:0s}.alt:nth-child(2){animation-delay:.25s}.alt:nth-child(3){animation-delay:.5s}.alt:nth-child(4){animation-delay:.75s}
+@keyframes onda{0%,100%{transform:scale(1);border-color:#ddd6fe}50%{transform:scale(1.02);border-color:#7c3aed;box-shadow:0 4px 14px rgba(124,58,237,.18)}}
+.alt.sel{animation:none}
+#loadbar{height:14px;background:#ede9fe;border-radius:99px;overflow:hidden;margin:18px 0}
+#loadfill{height:100%;width:0;background:linear-gradient(90deg,#7c3aed,#16a34a);transition:width .15s}
+#popup{position:fixed;inset:0;background:rgba(20,10,40,.72);display:none;align-items:center;justify-content:center;z-index:99;padding:16px}
+#popup .box{background:#fff;border-radius:18px;padding:22px;max-width:420px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#popup h3{margin:4px 0 8px;font-size:22px;color:#5b21b6}
+#popup .fechar{position:absolute;top:10px;right:16px;background:none;border:none;font-size:22px;color:#999;cursor:pointer}
+.bullets{text-align:left;margin:12px auto;max-width:340px;font-size:15px;line-height:1.5}
+.bullets li{margin:6px 0}
+
+#btn-flutuante{position:fixed;left:50%;transform:translateX(-50%);bottom:78px;z-index:98;background:#16a34a;color:#fff;font-weight:800;font-size:17px;padding:16px 30px;border:none;border-radius:99px;box-shadow:0 8px 24px rgba(22,163,74,.45);cursor:pointer;display:none;animation:pulsoFlutuante 1.6s ease-in-out infinite;max-width:92vw;text-align:center;line-height:1.25}
+@keyframes pulsoFlutuante{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.06)}}
+</style>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2344052833040611');fbq('track','PageView');</script>
+
+<script>
+window.dataLayer=window.dataLayer||[];
+const T0=Date.now();
+let maxScroll=0, marcos={25:false,50:false,75:false,100:false}, ultimaQuestao=0, completou=false;
+function dl(evento, params){window.dataLayer.push(Object.assign({event:evento, produto:document.title, origem:(new URLSearchParams(location.search).get('utm_source')||'direto')}, params||{}));}
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement; const pct=Math.round((h.scrollTop+h.clientHeight)/h.scrollHeight*100);
+  if(pct>maxScroll)maxScroll=pct;
+  [25,50,75,100].forEach(m=>{if(pct>=m&&!marcos[m]){marcos[m]=true;dl('scroll_depth',{profundidade:m});}});
+},{passive:true});
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='hidden'){
+    dl(completou?'quiz_exit_after_complete':'quiz_abandon',{questao:ultimaQuestao, tempo_segundos:Math.round((Date.now()-T0)/1000), profundidade:maxScroll});
+  }
+});
+setInterval(()=>{dl('tempo_na_pagina',{tempo_segundos:Math.round((Date.now()-T0)/1000), profundidade:maxScroll});},30000);
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PX3NXW8Z');</script>
+<!-- End Google Tag Manager -->
+<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zsw5yu8pij");</script></head><body>
+<div class="card">
+<div id="tela-inicio">
+<span class="badge">DESAFIO GRATUITO</span>
+<h1>Português Sem Medo</h1>
+<p class="sub">10 questões de Português no estilo das bancas para você testar seu nível agora. Responda todas, toque em <b>Corrigir</b> e veja seu resultado com comentários questão por questão. No final, gire a roleta e concorra a desconto no material completo.</p>
+<button class="btn" onclick="comecar()">Começar o desafio ▶</button>
+<p class="sub" style="margin-top:12px;font-size:13px">Leva menos de 5 minutos. Sem cadastro.</p>
+</div>
+<div id="tela-quiz" class="hidden">
+<div class="qnum" id="qnum"></div>
+<div class="bar"><div id="barfill"></div></div>
+<div class="qtext" id="qtext"></div>
+<div id="alts"></div>
+<button class="btn" id="btn-proxima" onclick="proxima()" disabled>Próxima questão →</button>
+</div>
+<div id="carregando" class="hidden" style="text-align:center"><h2>Calculando sua avaliação...</h2><div id="loadbar"><div id="loadfill"></div></div><p id="loadpct" style="font-weight:700;color:#5b21b6">0%</p><p style="color:#666">Conferindo suas respostas...</p></div>
+<div id="tela-fim" class="hidden">
+<div class="resumo">
+<span class="badge">SEU RESULTADO</span>
+<div class="score" id="score"></div>
+<p class="sub" id="score-msg"></p>
+</div>
+<div id="revisao"></div>
+<div class="oferta" id="oferta"><ul class="bullets"><li>✅ Simulado completo: 200 questões comentadas passo a passo</li><li>✅ Resumos rápidos dos temas que mais caem</li><li>✅ Cronograma de estudos pronto</li><li>✅ Acesso imediato no celular ou computador</li><li>✅ 7 dias de garantia</li></ul>
+<h2>Simulado completo de Português: 200 questões comentadas</h2>
+<div class="ancora">Preço de lançamento: de <s>R$ 99,90</s> por</div>
+<div class="preco">R$ 34,90<span class="off">-65%</span></div>
+<p class="small">Pix ou cartão · entrega imediata · garantia de 7 dias</p>
+<a class="btn cta" id="btn-checkout" style="display:block;text-align:center;margin:14px auto;width:100%;box-sizing:border-box;padding:16px 12px;font-size:17px" href="https://pay.cakto.com.br/zy4a2bv_1464100?utm_source=quiz-isca&utm_medium=web&utm_campaign=portugues-sem-medo" target="_blank" onclick="fbq('track','InitiateCheckout');dl('cta_click',{score:acertos});">Quero meu simulado completo →</a>
+</div>
+
+<div class="share">
+<p>💛 <b>Conhece alguém que também está estudando?</b><br>Desafie um amigo ou amiga: manda seu resultado e vê se ele acerta mais que você!</p>
+<div class="sharebtns">
+<a class="wa" id="share-wa" target="_blank" onclick="registrarShare('whatsapp')">WhatsApp</a>
+<a class="fb" id="share-fb" target="_blank" onclick="registrarShare('facebook')">Facebook</a>
+<button class="cp" onclick="copiar()">Copiar link</button>
+</div>
+</div>
+
+</div>
+<script>
+const QS=[{"e": "Leia o texto: \"A prefeitura anunciou que as obras da ponte começarão em março. Moradores, porém, duvidam do prazo, pois promessas semelhantes já foram adiadas.\" A atitude dos moradores pode ser descrita como:", "a": ["Gratidão.", "Desconfiança.", "Entusiasmo.", "Indiferença."], "g": 1, "c": "O verbo \"duvidam\" e a justificativa dos adiamentos anteriores revelam desconfiança. Em interpretação, procure a palavra que expressa o sentimento ou a posição do sujeito. O \"porém\" reforça o contraste com o anúncio oficial."}, {"e": "Leia o texto: \"O preço do produto caiu; logo, mais consumidores passaram a comprá-lo.\" A palavra \"logo\" expressa ideia de:", "a": ["Tempo.", "Dúvida.", "Comparação.", "Conclusão."], "g": 3, "c": "Nesse contexto, \"logo\" equivale a \"portanto\", introduzindo a consequência da queda de preço. A mesma palavra pode ter sentidos diferentes conforme o contexto. Sempre teste a substituição por um sinônimo conhecido."}, {"e": "Na frase \"O banco estava fechado, então sentei no banco da praça\", a palavra \"banco\" exemplifica:", "a": ["Paronímia.", "Sinonímia.", "Antonímia.", "Polissemia."], "g": 3, "c": "Polissemia é a multiplicidade de sentidos de uma mesma palavra: banco pode ser instituição financeira ou assento. O contexto define o sentido de cada ocorrência. Não se trata de palavras diferentes, mas de uma só com vários significados."}, {"e": "Assinale a alternativa em que \"cedo\" é antônimo de \"tarde\":", "a": ["Ele chegou tarde para a reunião.", "Ele chegou cedo para a reunião.", "Ele chegou cedo e tarde.", "Ele chegou sem pressa."], "g": 1, "c": "\"Cedo\" e \"tarde\", como advérbios de tempo, são antônimos. A questão pede a frase em que \"cedo\" aparece com esse sentido temporal oposto a \"tarde\". Ler o enunciado com calma evita responder o contrário do pedido."}, {"e": "Assinale a frase correta.", "a": ["É necessária paciência para estudar.", "É necessário paciência para estudar.", "São necessário paciência para estudar.", "É necessários paciência para estudar."], "g": 1, "c": "Sem artigo ou determinante, \"necessário\" fica invariável: é necessário paciência. Com artigo, concorda: é necessária a paciência. O mesmo vale para proibido, permitido e bom em construções do tipo \"é bom paciência\"."}, {"e": "Assinale a regência correta do verbo assistir (presenciar).", "a": ["Assistimos o jogo ontem.", "Assistimos ao jogo ontem.", "Assistimos no jogo ontem.", "Assistimos com o jogo ontem."], "g": 1, "c": "Assistir no sentido de presenciar é transitivo indireto: assistir ao jogo, assistir à aula. No sentido de ajudar, é direto: assistir o paciente. A banca troca os sentidos para testar qual preposição você escolhe."}, {"e": "Assinale a frase pontuada corretamente quanto ao vocativo:", "a": ["João traga, os documentos para a reunião.", "João, traga os documentos para a reunião.", "João traga os documentos, para a reunião.", "João traga os documentos para, a reunião."], "g": 1, "c": "O vocativo, termo usado para chamar o interlocutor, é sempre isolado por vírgula. A banca costuma deslocar a vírgula para perto do verbo ou do objeto para confundir; basta identificar quem está sendo chamado."}, {"e": "Na frase 'Os candidatos confiaram na comissão organizadora', o termo destacado 'na comissão organizadora' é:", "a": ["Objeto direto.", "Objeto indireto.", "Adjunto adnominal.", "Agente da passiva."], "g": 1, "c": "O verbo 'confiar' exige a preposição 'em' (confiar em algo/alguém), por isso seu complemento é objeto indireto. A pegadinha é a contração 'na' (= em + a), que esconde a preposição exigida pelo verbo."}, {"e": "Assinale a alternativa em que todas as palavras estão grafadas corretamente.", "a": ["excessão, analizar, privilégio", "exceção, analisar, privilégio", "exessão, analisar, privilegio", "exceção, analizar, privilegio"], "g": 1, "c": "Exceção grafa-se com ç e analisar com s. A pegadinha da banca é misturar palavras parecidas; confira uma por uma, sem confiar na aparência."}, {"e": "Complete corretamente: \"______ ano, o de 2020, foi muito difícil.\"", "a": ["Este", "Esse", "Aquele", "Isto"], "g": 2, "c": "Aquele indica distância no tempo, referindo-se a um ano afastado do momento da fala. Este e esse marcariam proximidade temporal."}];
+let i=0, resp=new Array(QS.length).fill(-1), acertos=0;
+const params=new URLSearchParams(location.search);
+const origem=params.get('utm_source')||'direto';
+const URLP=location.href.split('?')[0];
+const URLSHARE=URLP+'?utm_source=share&utm_medium=social&utm_campaign=portugues-sem-medo';
+function checkoutComOrigem(){
+  let u='https://pay.cakto.com.br/zy4a2bv_1464100?utm_source=quiz-isca&utm_medium=web&utm_campaign=portugues-sem-medo';
+  if(origem==='share'){u=u.replace('utm_source=quiz-isca','utm_source=share');}
+  return u;
+}
+function comecar(){document.getElementById('tela-inicio').classList.add('hidden');document.getElementById('tela-quiz').classList.remove('hidden');fbq('trackCustom','QuizStart',{origem:origem});dl('quiz_start');mostrar();}
+function mostrar(){
+  const q=QS[i];
+  document.getElementById('qnum').textContent='Questão '+(i+1)+' de '+QS.length;ultimaQuestao=i+1;dl('question_view',{questao:i+1});
+  document.getElementById('barfill').style.width=((i)/QS.length*100)+'%';
+  document.getElementById('qtext').textContent=q.e;
+  const box=document.getElementById('alts');box.innerHTML='';
+  q.a.forEach((a,j)=>{const b=document.createElement('button');b.className='alt'+(resp[i]===j?' sel':'');b.textContent='ABCD'[j]+') '+a;b.onclick=()=>{resp[i]=j;dl('answer_select',{questao:i+1,resposta:'ABCD'[j]});mostrar();};box.appendChild(b);});
+  const bp=document.getElementById('btn-proxima');
+  bp.disabled=resp[i]<0;
+  bp.textContent=i===QS.length-1?'✅ Ver minha avaliação':'Próxima questão →';
+}
+function proxima(){if(i<QS.length-1){i++;mostrar();}else{corrigir();}}
+function corrigir(){
+  document.getElementById('tela-quiz').classList.add('hidden');
+  const ld=document.getElementById('carregando');ld.classList.remove('hidden');
+  let p=0;const iv=setInterval(()=>{p+=Math.random()*22;if(p>=100){p=100;clearInterval(iv);ld.classList.add('hidden');mostrarResultado();}document.getElementById('loadfill').style.width=p+'%';document.getElementById('loadpct').textContent=Math.round(p)+'%';},160);
+  dl('avaliacao_click');
+}
+function mostrarResultado(){
+  document.getElementById('tela-quiz').classList.add('hidden');
+  document.getElementById('tela-fim').classList.remove('hidden');
+  acertos=0;const rev=document.getElementById('revisao');rev.innerHTML='';
+  QS.forEach((q,n)=>{
+    const ok=resp[n]===q.g; if(ok)acertos++;
+    const d=document.createElement('div');
+    d.innerHTML='<div class="qnum">Questão '+(n+1)+' '+(ok?'✅ Você acertou':'❌ Você errou')+'</div><div class="qtext">'+q.e+'</div>';
+    q.a.forEach((a,j)=>{const b=document.createElement('button');b.className='alt'+(j===q.g?' certa':(j===resp[n]?' errada':''));b.textContent='ABCD'[j]+') '+a;b.disabled=true;d.appendChild(b);});
+    const c=document.createElement('div');c.className='coment';c.innerHTML='<b>Gabarito: '+'ABCD'[q.g]+'.</b> '+q.c;d.appendChild(c);
+    rev.appendChild(d);
+  });
+  document.getElementById('score').textContent=acertos+' de '+QS.length;
+  document.getElementById('score-msg').textContent=acertos>=8?'🏆 Excelente! Você está acima da média. Com esse ritmo, o que falta é lapidar os pontos finos que a banca mais cobra — veja abaixo onde você ainda pode ganhar pontos.':acertos>=5?'👍 Bom começo! Você já domina boa parte, mas ainda escorrega em pontos que a banca adora cobrar. Os comentários abaixo mostram exatamente onde você perde pontos.':'💪 Atenção: esses temas caem em praticamente toda prova e são onde a maioria perde pontos. A boa notícia: são os mais treináveis. Com questões comentadas, esse resultado vira rápido — veja onde você errou:';
+  document.getElementById('btn-checkout').href=checkoutComOrigem();
+  const txt=encodeURIComponent('Fiz o desafio e acertei '+acertos+' de 10! 😎 Faz aí também e tenta me ganhar: ');
+  document.getElementById('share-wa').href='https://wa.me/?text='+txt+encodeURIComponent(URLSHARE);
+  document.getElementById('share-fb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(URLSHARE);
+  completou=true;fbq('trackCustom','QuizComplete',{score:acertos,origem:origem});dl('quiz_complete',{score:acertos,tempo_segundos:Math.round((Date.now()-T0)/1000)});
+  window.scrollTo(0,0);
+  document.getElementById('btn-flutuante').style.display='block';
+  new IntersectionObserver(es=>{es.forEach(e=>{document.getElementById('btn-flutuante').style.display=e.isIntersecting?'none':'block';});}).observe(document.getElementById('oferta'));
+}
+function registrarShare(canal){fbq('trackCustom','ShareClick',{canal:canal,score:acertos});dl('share_click',{canal:canal,score:acertos});}
+function copiar(){navigator.clipboard.writeText(URLSHARE).then(()=>{registrarShare('copiar');alert('Link copiado! É só colar onde quiser compartilhar.');});}
+let girou=false;
+function girar(){
+  if(girou)return; girou=true;
+  const w=document.getElementById('wheel');
+  const voltas=5*360; const alvo=voltas+30;
+  w.style.transform='rotate('+alvo+'deg)';
+  document.getElementById('btn-girar').disabled=true;
+  fbq('trackCustom','RouletteSpin',{score:acertos});dl('roulette_spin',{score:acertos});
+  setTimeout(()=>{
+    document.getElementById('premio').classList.remove('hidden');
+    document.getElementById('btn-checkout2').href=checkoutComOrigem()+'&cupom=QUIZ5';
+    fbq('trackCustom','CouponReveal',{cupom:'QUIZ5'});dl('coupon_reveal',{cupom:document.querySelector('.cupom .codigo')?document.querySelector('.cupom .codigo').textContent:''});
+    iniciarTimer();
+  },4400);
+}
+function iniciarTimer(){
+  const chave='cupom_expira_portugues-sem-medo';
+  let fim=parseInt(localStorage.getItem(chave)||'0');
+  if(!fim||fim<Date.now()){fim=Date.now()+15*60*1000;localStorage.setItem(chave,String(fim));}
+  const el=document.getElementById('timer');
+  const tick=()=>{
+    let s=Math.max(0,Math.floor((fim-Date.now())/1000));
+    el.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+    if(s>0)setTimeout(tick,1000);
+  };
+  tick();
+}
+</script>
+
+<div id="popup"><div class="box" style="position:relative"><button class="fechar" onclick="fecharPopup()">✕</button>
+<h3>Espera! Antes de ir...</h3>
+<p>Gire a roleta e garanta um desconto exclusivo pra levar o material completo agora:</p>
+<div class="wheelwrap" style="margin:14px auto"><div class="pointer"></div><div class="wheel" id="roletaPopup"></div><div class="hub">GIRE!</div></div>
+<button class="cta" id="btnGirarPopup" onclick="girarPopup()">Girar a roleta</button>
+<div id="cupomPopup" style="display:none;margin-top:12px"><p>Você ganhou <b>R$15 de desconto</b>!</p><p class="codigo" style="font-size:22px;font-weight:800;color:#16a34a">QUIZ5</p><p id="timerPopup" style="color:#dc2626;font-weight:700"></p><a id="btnPopupComprar" class="btn cta" style="display:block;text-align:center;margin:12px auto 0;width:100%;box-sizing:border-box" href="#" target="_blank" onclick="fbq('track','InitiateCheckout');dl('cta_click',{score:acertos,origem_popup:true});">Usar meu desconto agora →</a><p style="font-size:12.5px;color:#666;margin-top:8px">O cupom já vai aplicado no link.</p></div>
+</div></div>
+<script>
+let popupMostrado=false, popupCupom=false;
+function mostrarPopup(){if(popupMostrado||!completou)return;popupMostrado=true;document.getElementById('popup').style.display='flex';dl('exit_popup');fbq('trackCustom','ExitPopup',{score:acertos});}
+function fecharPopup(){document.getElementById('popup').style.display='none';}
+function girarPopup(){const r=document.getElementById('roletaPopup');r.style.transition='transform 3s cubic-bezier(.1,.8,.2,1)';r.style.transform='rotate('+(1440+Math.random()*360)+'deg)';fbq('trackCustom','RouletteSpin',{score:acertos});dl('roulette_spin',{score:acertos});setTimeout(()=>{document.getElementById('cupomPopup').style.display='block';document.getElementById('btnGirarPopup').style.display='none';document.getElementById('btnPopupComprar').href=checkoutComOrigem()+'&cupom=QUIZ5';document.getElementById('btn-checkout').href=checkoutComOrigem()+'&cupom=QUIZ5';fbq('trackCustom','CouponReveal',{cupom:'QUIZ5'});dl('coupon_reveal',{cupom:'QUIZ5'});let fim=Date.now()+15*60*1000;const iv=setInterval(()=>{const f=fim-Date.now();if(f<=0){clearInterval(iv);document.getElementById('timerPopup').textContent='Oferta encerrada';return;}const m=Math.floor(f/60000),s=Math.floor(f%60000/1000);document.getElementById('timerPopup').textContent='Expira em '+m+':'+String(s).padStart(2,'0');},500);},3200);}
+history.pushState(null,'',location.href);
+window.addEventListener('popstate',()=>{mostrarPopup();history.pushState(null,'',location.href);});
+document.addEventListener('mouseleave',e=>{if(e.clientY<=0)mostrarPopup();});
+setTimeout(()=>{if(completou)mostrarPopup();},60000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&completou)mostrarPopup();});
+</script>
+
+
+<button id="btn-flutuante" onclick="irParaOferta()">📝 Seu simulado está pronto — liberar acesso</button>
+
+<script>
+function irParaOferta(){dl('cta_flutuante',{score:acertos});fbq('trackCustom','FloatingCTA',{score:acertos});document.getElementById('oferta').scrollIntoView({behavior:'smooth',block:'start'});}
+</script>
+</body></html>

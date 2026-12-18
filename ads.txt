@@ -1,0 +1,4 @@
+# ads.txt — Sem Medo Concursos
+# Após a aprovação no Google AdSense, substitua a linha abaixo pelo seu publisher ID real
+# (formato: google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0)
+# google.com, pub-XXXX, DIRECT, f08c47fec0942fa0

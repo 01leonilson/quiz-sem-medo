@@ -61,6 +61,13 @@ footer a{color:#fff}
 .faq{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:8px 20px;margin:10px 0}
 .faq summary{cursor:pointer;padding:8px 0}.faq p{margin:4px 0 12px}
 .meta{font-size:13px;color:#64748b;margin:0 0 18px}
+.captura{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:22px;margin:28px 0;text-align:center}
+.captura h2{margin-top:0}
+.captura form{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:14px 0}
+.captura label{font-size:14px;font-weight:600}
+.captura input[type=email]{padding:12px 14px;border:1px solid #cbd5e1;border-radius:999px;font-size:15px;min-width:min(280px,80vw)}
+.captura .priv{font-size:13px;color:#64748b}
+.captura-msg{background:#fff;border:1px solid #bbf7d0;border-radius:8px;padding:10px 14px;font-size:14px}
 </style>
 </head>
 <body>
@@ -176,9 +183,35 @@ footer a{color:#fff}
   <h2>Perguntas frequentes</h2>
   <details class="faq"><summary><b>Qual a diferença entre juros simples e compostos?</b></summary><p>Nos simples, os juros incidem sempre sobre o capital inicial (crescimento linear). Nos compostos, incidem sobre o montante acumulado (crescimento exponencial).</p></details><details class="faq"><summary><b>Como converter taxa anual para mensal?</b></summary><p>Em juros simples, divide-se por 12 (taxas proporcionais). Em juros compostos, usa-se a equivalência: (1+i_ano) = (1+i_mês)^12. Dividir por 12 nos compostos é erro clássico.</p></details><details class="faq"><summary><b>Qual o erro mais comum em questões de juros?</b></summary><p>Confundir juros com montante e desencontrar as unidades de taxa e tempo. Converta as unidades antes de aplicar a fórmula e confira o que a questão pede.</p></details>
 
+  <div class="captura">
+    <h2>Receba a amostra grátis + a questão do dia no seu e-mail</h2>
+    <p>Uma questão comentada por dia e a amostra gratuita da sua área, direto no seu e-mail.</p>
+    <!-- CAPTURA: trocar o action abaixo pela URL do provedor (Web3Forms/Formspree) -->
+    <form class="captura-form" method="POST" action="#">
+      <input type="hidden" name="origem" value="artigo">
+      <input type="hidden" name="_next" value="https://quiz-sem-medo.vercel.app/obrigado">
+      <label for="email-artigo">Seu melhor e-mail</label>
+      <input type="email" id="email-artigo" name="email" placeholder="voce@email.com" required>
+      <button class="btn" type="submit">Quero receber</button>
+      <p class="captura-msg" style="display:none">O cadastro por e-mail está em ativação. Enquanto isso, receba sua amostra agora mesmo fazendo o quiz gratuito abaixo.</p>
+    </form>
+    <p><a class="btn alt" href="https://quiz-sem-medo.vercel.app/matematica?utm_source=google&utm_medium=organico&utm_campaign=captura-artigo" data-cta="quiz" data-posicao="captura-fallback">Prefiro fazer o quiz grátis agora</a></p>
+    <p class="priv">Sem spam. Cancele quando quiser. Veja nossa <a href="https://quiz-sem-medo.vercel.app/privacidade">Política de Privacidade</a>.</p>
+  </div>
+
   <h2>Continue treinando</h2>
   <div class="links"><ul><li><a href="https://quiz-sem-medo.vercel.app/questoes/juros-simples-e-compostos">Juros simples e compostos — questões comentadas</a></li><li><a href="https://quiz-sem-medo.vercel.app/blog/porcentagem-para-concursos">Porcentagem para concursos: método rápido sem calculadora</a></li><li><a href="https://quiz-sem-medo.vercel.app/blog/regra-de-tres">Regra de três simples e composta sem decorar fórmula</a></li><li><a href="https://quiz-sem-medo.vercel.app/blog/raciocinio-logico-proposicoes">Raciocínio lógico para concursos: proposições, negações e tabelas-verdade</a></li><li><a href="https://quiz-sem-medo.vercel.app/blog/matematica">Mais artigos de Matemática</a></li><li><a href="https://quiz-sem-medo.vercel.app/questoes">Todas as questões comentadas por assunto</a></li><li><a href="https://quiz-sem-medo.vercel.app/blog">Blog Sem Medo — todos os artigos</a></li></ul></div>
 </main>
+<script>
+document.querySelectorAll('form.captura-form').forEach(function(f){
+  f.addEventListener('submit', function(e){
+    window.dataLayer = window.dataLayer || [];
+    var o = f.querySelector('[name=origem]');
+    window.dataLayer.push({event:'lead_capture', origem: o ? o.value : ''});
+    if (f.getAttribute('action') === '#') { e.preventDefault(); var m = f.querySelector('.captura-msg'); if (m) { m.style.display = 'block'; } }
+  });
+});
+</script>
 <footer>
   <p><a href="https://quiz-sem-medo.vercel.app/"><img class="logo" src="https://quiz-sem-medo.vercel.app/assets/logo-sem-medo-claro.svg" alt="Sem Medo Concursos" width="150" height="35"></a></p>
   <nav><a href="https://quiz-sem-medo.vercel.app/blog">Blog</a><a href="https://quiz-sem-medo.vercel.app/questoes">Questões</a><a href="https://quiz-sem-medo.vercel.app/sobre">Sobre</a><a href="https://quiz-sem-medo.vercel.app/privacidade">Privacidade</a><a href="https://quiz-sem-medo.vercel.app/contato">Contato</a></nav>

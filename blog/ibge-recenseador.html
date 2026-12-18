@@ -61,6 +61,13 @@ footer a{color:#fff}
 .faq{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:8px 20px;margin:10px 0}
 .faq summary{cursor:pointer;padding:8px 0}.faq p{margin:4px 0 12px}
 .meta{font-size:13px;color:#64748b;margin:0 0 18px}
+.captura{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:22px;margin:28px 0;text-align:center}
+.captura h2{margin-top:0}
+.captura form{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:14px 0}
+.captura label{font-size:14px;font-weight:600}
+.captura input[type=email]{padding:12px 14px;border:1px solid #cbd5e1;border-radius:999px;font-size:15px;min-width:min(280px,80vw)}
+.captura .priv{font-size:13px;color:#64748b}
+.captura-msg{background:#fff;border:1px solid #bbf7d0;border-radius:8px;padding:10px 14px;font-size:14px}
 </style>
 </head>
 <body>
@@ -166,9 +173,35 @@ footer a{color:#fff}
   <h2>Perguntas frequentes</h2>
   <details class="faq"><summary><b>Qual a escolaridade exigida para Recenseador do IBGE?</b></summary><p>Ensino fundamental completo, conforme o PSS nº 03/2026.</p></details><details class="faq"><summary><b>Quanto ganha o recenseador?</b></summary><p>Parcela fixa de R$ 1.741,00 mais parcela variável por produção de até R$ 2.629,00 (teto de R$ 4.370,00), além de auxílio-alimentação de R$ 1.192,00 e outros benefícios do edital.</p></details><details class="faq"><summary><b>Como é a prova do IBGE Recenseador?</b></summary><p>Prova objetiva da Cesgranrio com 60 questões: 15 de Português, 15 de Matemática e 30 de Conhecimentos Técnicos. É preciso atingir 30% do total e não zerar nenhuma disciplina.</p></details>
 
+  <div class="captura">
+    <h2>Receba a amostra grátis + a questão do dia no seu e-mail</h2>
+    <p>Uma questão comentada por dia e a amostra gratuita da sua área, direto no seu e-mail.</p>
+    <!-- CAPTURA: trocar o action abaixo pela URL do provedor (Web3Forms/Formspree) -->
+    <form class="captura-form" method="POST" action="#">
+      <input type="hidden" name="origem" value="artigo">
+      <input type="hidden" name="_next" value="https://quiz-sem-medo.vercel.app/obrigado">
+      <label for="email-artigo">Seu melhor e-mail</label>
+      <input type="email" id="email-artigo" name="email" placeholder="voce@email.com" required>
+      <button class="btn" type="submit">Quero receber</button>
+      <p class="captura-msg" style="display:none">O cadastro por e-mail está em ativação. Enquanto isso, receba sua amostra agora mesmo fazendo o quiz gratuito abaixo.</p>
+    </form>
+    <p><a class="btn alt" href="https://quiz-sem-medo.vercel.app/ibge?utm_source=google&utm_medium=organico&utm_campaign=captura-artigo" data-cta="quiz" data-posicao="captura-fallback">Prefiro fazer o quiz grátis agora</a></p>
+    <p class="priv">Sem spam. Cancele quando quiser. Veja nossa <a href="https://quiz-sem-medo.vercel.app/privacidade">Política de Privacidade</a>.</p>
+  </div>
+
   <h2>Continue treinando</h2>
   <div class="links"><ul><li><a href="https://quiz-sem-medo.vercel.app/questoes/questoes-ibge-recenseador">Questões IBGE Recenseador comentadas</a></li><li><a href="https://quiz-sem-medo.vercel.app/blog/como-estudar-para-concurso-trabalhando">Como estudar para concurso trabalhando: revisão em 1h por dia</a></li><li><a href="https://quiz-sem-medo.vercel.app/blog/concursos">Mais artigos de Concursos e IBGE</a></li><li><a href="https://quiz-sem-medo.vercel.app/questoes">Todas as questões comentadas por assunto</a></li><li><a href="https://quiz-sem-medo.vercel.app/blog">Blog Sem Medo — todos os artigos</a></li></ul></div>
 </main>
+<script>
+document.querySelectorAll('form.captura-form').forEach(function(f){
+  f.addEventListener('submit', function(e){
+    window.dataLayer = window.dataLayer || [];
+    var o = f.querySelector('[name=origem]');
+    window.dataLayer.push({event:'lead_capture', origem: o ? o.value : ''});
+    if (f.getAttribute('action') === '#') { e.preventDefault(); var m = f.querySelector('.captura-msg'); if (m) { m.style.display = 'block'; } }
+  });
+});
+</script>
 <footer>
   <p><a href="https://quiz-sem-medo.vercel.app/"><img class="logo" src="https://quiz-sem-medo.vercel.app/assets/logo-sem-medo-claro.svg" alt="Sem Medo Concursos" width="150" height="35"></a></p>
   <nav><a href="https://quiz-sem-medo.vercel.app/blog">Blog</a><a href="https://quiz-sem-medo.vercel.app/questoes">Questões</a><a href="https://quiz-sem-medo.vercel.app/sobre">Sobre</a><a href="https://quiz-sem-medo.vercel.app/privacidade">Privacidade</a><a href="https://quiz-sem-medo.vercel.app/contato">Contato</a></nav>

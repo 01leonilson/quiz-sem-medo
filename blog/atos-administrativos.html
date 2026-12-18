@@ -61,6 +61,13 @@ footer a{color:#fff}
 .faq{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:8px 20px;margin:10px 0}
 .faq summary{cursor:pointer;padding:8px 0}.faq p{margin:4px 0 12px}
 .meta{font-size:13px;color:#64748b;margin:0 0 18px}
+.captura{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:22px;margin:28px 0;text-align:center}
+.captura h2{margin-top:0}
+.captura form{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:14px 0}
+.captura label{font-size:14px;font-weight:600}
+.captura input[type=email]{padding:12px 14px;border:1px solid #cbd5e1;border-radius:999px;font-size:15px;min-width:min(280px,80vw)}
+.captura .priv{font-size:13px;color:#64748b}
+.captura-msg{background:#fff;border:1px solid #bbf7d0;border-radius:8px;padding:10px 14px;font-size:14px}
 </style>
 </head>
 <body>
@@ -164,9 +171,35 @@ footer a{color:#fff}
   <h2>Perguntas frequentes</h2>
   <details class="faq"><summary><b>Qual a diferença entre anulação e revogação?</b></summary><p>A anulação desfaz o ato por ilegalidade, com efeitos retroativos (ex tunc). A revogação desfaz por conveniência e oportunidade, com efeitos futuros (ex nunc), e só pode ser feita pela Administração.</p></details><details class="faq"><summary><b>Licença é ato vinculado ou discricionário?</b></summary><p>Vinculado: preenchidos os requisitos legais, a Administração deve concedê-la. Autorização e permissão é que são discricionárias e precárias.</p></details><details class="faq"><summary><b>Qual o prazo para a Administração anular ato favorável ao administrado?</b></summary><p>Cinco anos, salvo má-fé (art. 54 da Lei 9.784/99).</p></details>
 
+  <div class="captura">
+    <h2>Receba a amostra grátis + a questão do dia no seu e-mail</h2>
+    <p>Uma questão comentada por dia e a amostra gratuita da sua área, direto no seu e-mail.</p>
+    <!-- CAPTURA: trocar o action abaixo pela URL do provedor (Web3Forms/Formspree) -->
+    <form class="captura-form" method="POST" action="#">
+      <input type="hidden" name="origem" value="artigo">
+      <input type="hidden" name="_next" value="https://quiz-sem-medo.vercel.app/obrigado">
+      <label for="email-artigo">Seu melhor e-mail</label>
+      <input type="email" id="email-artigo" name="email" placeholder="voce@email.com" required>
+      <button class="btn" type="submit">Quero receber</button>
+      <p class="captura-msg" style="display:none">O cadastro por e-mail está em ativação. Enquanto isso, receba sua amostra agora mesmo fazendo o quiz gratuito abaixo.</p>
+    </form>
+    <p><a class="btn alt" href="https://quiz-sem-medo.vercel.app/direito?utm_source=google&utm_medium=organico&utm_campaign=captura-artigo" data-cta="quiz" data-posicao="captura-fallback">Prefiro fazer o quiz grátis agora</a></p>
+    <p class="priv">Sem spam. Cancele quando quiser. Veja nossa <a href="https://quiz-sem-medo.vercel.app/privacidade">Política de Privacidade</a>.</p>
+  </div>
+
   <h2>Continue treinando</h2>
   <div class="links"><ul><li><a href="https://quiz-sem-medo.vercel.app/questoes/atos-administrativos">Atos administrativos — questões comentadas</a></li><li><a href="https://quiz-sem-medo.vercel.app/blog/artigo-5-constituicao">Artigo 5º da Constituição: direitos que mais caem em prova</a></li><li><a href="https://quiz-sem-medo.vercel.app/blog/direitos-e-garantias-fundamentais">Direitos e garantias fundamentais: teoria e o que a banca cobra</a></li><li><a href="https://quiz-sem-medo.vercel.app/blog/principios-administracao-publica">Princípios e organização da Administração Pública para concursos</a></li><li><a href="https://quiz-sem-medo.vercel.app/blog/direito">Mais artigos de Direito</a></li><li><a href="https://quiz-sem-medo.vercel.app/questoes">Todas as questões comentadas por assunto</a></li><li><a href="https://quiz-sem-medo.vercel.app/blog">Blog Sem Medo — todos os artigos</a></li></ul></div>
 </main>
+<script>
+document.querySelectorAll('form.captura-form').forEach(function(f){
+  f.addEventListener('submit', function(e){
+    window.dataLayer = window.dataLayer || [];
+    var o = f.querySelector('[name=origem]');
+    window.dataLayer.push({event:'lead_capture', origem: o ? o.value : ''});
+    if (f.getAttribute('action') === '#') { e.preventDefault(); var m = f.querySelector('.captura-msg'); if (m) { m.style.display = 'block'; } }
+  });
+});
+</script>
 <footer>
   <p><a href="https://quiz-sem-medo.vercel.app/"><img class="logo" src="https://quiz-sem-medo.vercel.app/assets/logo-sem-medo-claro.svg" alt="Sem Medo Concursos" width="150" height="35"></a></p>
   <nav><a href="https://quiz-sem-medo.vercel.app/blog">Blog</a><a href="https://quiz-sem-medo.vercel.app/questoes">Questões</a><a href="https://quiz-sem-medo.vercel.app/sobre">Sobre</a><a href="https://quiz-sem-medo.vercel.app/privacidade">Privacidade</a><a href="https://quiz-sem-medo.vercel.app/contato">Contato</a></nav>
